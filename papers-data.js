@@ -103,4 +103,20 @@ const papers = [
         coverPosition: "50% 50%",
         mediaFitMode: "contain"
     },
+    {
+        title: "UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?",
+        url: "",
+        projectUrl: "",
+        githubUrl: "",
+        projectPath: "projects/uav-cinepilot/index.html",
+        venue: "",
+        img: "files/images/UAV-CinePilot.png",
+        date: "Nov. 2026",
+        authors: 'Xiangdong Li, <a href="group.html#jianli-sun">Jianli Sun</a>, Sibing Wei, <a href="group.html#siyao-liu">Siyao Liu</a>, Changtao Miao, Jian Di, Deyi Ji, <a href="group.html#yonglin-tian">Yonglin Tian</a>',
+        tags: ["Low-altitude Maneuvering"],
+        video: "files/videos/uav-cinepilot.mp4",
+        thumbnailFit: "contain",
+        coverPosition: "50% 50%",
+        mediaFitMode: "contain"
+    },
 ];

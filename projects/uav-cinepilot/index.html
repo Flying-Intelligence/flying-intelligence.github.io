@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="UAV-CinePilot: a language-guided aerial cinematography benchmark with 41 filming semantics, 9,840 episodes and 2,460 fixed closed-loop test cases.">
+    <title>UAV-CinePilot | Autonomous Aerial Cinematography</title>
+    <link rel="icon" href="../../files/images/FlyingIntelligence_LOGO.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="project.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="team-link" href="../../index.html"><img src="../../files/images/FlyingIntelligence_LOGO.png" width="152" height="40" alt="Flying Intelligence"></a>
+            <nav aria-label="Project sections">
+                <a href="#overview">Overview</a>
+                <a href="#dataset">Dataset</a>
+                <a href="#demonstrations">Demonstrations</a>
+                <a href="#evaluation">Evaluation</a>
+                <a href="../../pages/publication.html">Publications</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-intro content-width" aria-labelledby="project-title">
+            <h1 id="project-title"><span class="project-name">UAV-CinePilot:</span> <span class="project-question">Can Embodied Foundation Models Master Autonomous Aerial Cinematography?</span></h1>
+            <p class="authors">Xiangdong Li<sup>1</sup>, <a href="../../pages/group.html#jianli-sun">Jianli Sun</a><sup>2</sup>, Sibing Wei<sup>3</sup>, <a href="../../pages/group.html#siyao-liu">Siyao Liu</a><sup>4</sup>, Changtao Miao<sup>5</sup>, Jian Di<sup>5</sup>, Deyi Ji<sup>5</sup>, <a href="../../pages/group.html#yonglin-tian">Yonglin Tian</a><sup>2</sup></p>
+            <details class="affiliation-details"><summary>Author affiliations</summary><ul class="affiliations" aria-label="Author affiliations">
+                <li><sup>1</sup> Institute of Computing Technology, Chinese Academy of Sciences</li>
+                <li><sup>2</sup> Institute of Automation, Chinese Academy of Sciences</li>
+                <li><sup>3</sup> Beijing Institute of Technology</li>
+                <li><sup>4</sup> Hebei University</li>
+                <li><sup>5</sup> University of Science and Technology of China</li>
+            </ul></details>
+            <p class="project-summary">A language-guided aerial cinematography benchmark connecting flight, subject motion, and image composition.</p>
+        </section>
+
+        <section id="overview" class="section-band" aria-labelledby="overview-title">
+            <div class="content-width prose">
+                <figure class="overview-figure">
+                    <a href="../../files/images/UAV-CinePilot.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution benchmark overview">
+                        <img src="../../files/images/UAV-CinePilot.png" width="2400" height="650" alt="Language instructions, RGB history and UAV proprioception are mapped to flight and gimbal action chunks in UAV-CinePilot." fetchpriority="high">
+                    </a>
+                    <figcaption>A shared visual-language-action interface for closed-loop aerial cinematography.</figcaption>
+                </figure>
+                <p class="section-label">The research question</p>
+                <h2 id="overview-title">Flying correctly is not the same as filming correctly.</h2>
+                <p>Autonomous aerial cinematography requires more than reaching a destination or keeping a target somewhere in view. The UAV must ground a filming instruction in a coordinated camera trajectory, maintain the intended relationship to its subject, and preserve the requested image framing as both the viewpoint and the subject change.</p>
+                <p>UAV-CinePilot evaluates this ability through a structured task space: <strong>target state, relative distance, relative azimuth, relative elevation, and framing</strong>. Four foundational shot families, together with compatible multi-constraint combinations, form 41 concrete cinematography semantics.</p>
+                <p>Using Unreal Engine 5.5 and AirSim, the dataset contains 9,840 language-annotated episodes across ten environments and 149 map-specific subject instances. Nine representative policies are evaluated on the same fixed set of 2,460 closed-loop cases. The benchmark separates motion correctness, task progress, subject retention, framing, and extraneous motion rather than collapsing them into a single success score.</p>
+            </div>
+        </section>
+
+        <section id="demonstrations" class="content-width section-spacing" aria-labelledby="demonstrations-title">
+            <p class="section-label">Expert demonstrations</p>
+            <h2 id="demonstrations-title">Four shot families, different filming objectives.</h2>
+            <p class="section-intro">These recordings show the task-conditioned collection controller, not learned-model performance. Each video is an independent onboard recording; the full camera view and original playback timing are retained.</p>
+            <div class="video-grid">
+                <figure class="video-example" data-kind="expert">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-orbit.jpg" aria-label="Expert demonstration: orbit a moving vehicle">
+                        <source src="../../files/videos/uav-cinepilot.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind">Expert controller / Orbit</span><h3>Orbit a moving subject</h3><p>Orbit the moving vehicle clockwise for one full circle while tracking it, then hold the final relative view.</p><span class="example-context">PLE_DAY418 / Moving vehicle</span></figcaption>
+                </figure>
+                <figure class="video-example" data-kind="expert">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-follow.jpg" aria-label="Expert demonstration: follow a moving vehicle from behind">
+                        <source src="../../files/videos/uav-cinepilot-expert-follow.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind">Expert controller / Follow</span><h3>Follow from behind</h3><p>Follow the moving vehicle from behind and maintain a steady distance.</p><span class="example-context">ProceduralEcosystem / Moving vehicle</span></figcaption>
+                </figure>
+                <figure class="video-example" data-kind="expert">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-descend.jpg" aria-label="Expert demonstration: descend while filming a stationary person">
+                        <source src="../../files/videos/uav-cinepilot-expert-descend.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind">Expert controller / Elevation</span><h3>Descend while holding position</h3><p>Descend while filming the stationary person, keep the horizontal position steady, then hold.</p><span class="example-context">Coast / Stationary person</span></figcaption>
+                </figure>
+                <figure class="video-example" data-kind="expert">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-flyover.jpg" aria-label="Expert demonstration: fly over a stationary person">
+                        <source src="../../files/videos/uav-cinepilot-expert-flyover.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind">Expert controller / Fly-over</span><h3>Fly over and keep filming</h3><p>Fly over the stationary person from its rear to its front, keep it visible, then hold the final view.</p><span class="example-context">Town01 / Stationary person</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="dataset" class="section-band" aria-labelledby="dataset-title">
+            <div class="content-width">
+                <p class="section-label">Task space and dataset</p>
+                <h2 id="dataset-title">Diversity in subjects, geometry, and recovery.</h2>
+                <dl class="benchmark-stats">
+                    <div><dt>41</dt><dd>Cinematography semantics</dd></div>
+                    <div><dt>10</dt><dd>Simulation environments</dd></div>
+                    <div><dt>9,840</dt><dd>Filming episodes</dd></div>
+                    <div><dt>2,460</dt><dd>Fixed test cases per policy</dd></div>
+                </dl>
+                <figure class="paper-figure">
+                    <a href="../../files/images/UAV-CinePilot-data.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution task taxonomy and dataset figure">
+                        <img src="../../files/images/UAV-CinePilot-data.png" alt="The task taxonomy, filming examples and ten-environment dataset statistics." loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>Four foundational families expand into 35 elementary and six compositional semantics.</figcaption>
+                </figure>
+                <div class="text-columns">
+                    <div><h3>149 subject instances</h3><p>The ten maps include 80 vehicles and 69 human subjects. Each semantic is paired with compatible subjects and feasible flight regions, with task-specific static or moving target states.</p></div>
+                    <div><h3>Geometry and controlled variation</h3><p>Initial positions and filming parameters vary between episodes. Medium examples add smooth single- or dual-axis changes. Strong-recovery examples record larger disturbances and the expert's corrective response.</p></div>
+                    <div><h3>Episode-level splits</h3><p>The dataset contains 8,200 training and 1,640 validation episodes. Clean and medium-variation examples occur in both splits; all 2,640 strong-recovery episodes belong to training.</p></div>
+                </div>
+                <div class="compositional-example">
+                    <div><p class="section-label">Compositional filming</p><h3>Track the subject and change the shot.</h3><p>Side-following while pulling away combines co-motion with changing relative distance. A trajectory can move in the intended direction yet fail to maintain the desired visual relationship.</p><p class="instruction">Follow alongside the moving vehicle while pulling away, then maintain the final relative view.</p></div>
+                    <figure class="video-example" data-kind="expert">
+                        <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-side-pullaway.jpg" aria-label="Expert demonstration: side follow and pull away">
+                            <source src="../../files/videos/uav-cinepilot-expert-side-pullaway.mp4" type="video/mp4">
+                        </video>
+                        <figcaption><span class="example-kind">Expert controller / Composite</span><span class="example-context">PLE_DAY418 / Moving vehicle</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-width section-spacing" aria-labelledby="pipeline-title">
+            <p class="section-label">Collection and policy learning</p>
+            <h2 id="pipeline-title">From real recorded motion to closed-loop execution.</h2>
+            <figure class="paper-figure">
+                <a href="../../files/images/UAV-CinePilot-pipeline.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution collection and evaluation pipeline">
+                    <img src="../../files/images/UAV-CinePilot-pipeline.png" alt="Expert reference generation and state recording produce training data; learned policies drive a shared tracker during evaluation." loading="lazy" decoding="async">
+                </a>
+                <figcaption>The collection expert generates demonstrations. During model testing, a shared execution controller follows the policy's predicted trajectory, not a target-aware expert trajectory.</figcaption>
+            </figure>
+            <div class="text-columns">
+                <div><h3>Visual history and proprioception</h3><p>Policies receive an English instruction, onboard RGB at the current time and 0.2 and 0.4 seconds earlier, and the UAV's own state. Target coordinates, target velocity and task progress are not policy inputs.</p></div>
+                <div><h3>Actual-pose action labels</h3><p>Supervision uses measured incremental translation in a yaw-aligned body frame, UAV yaw, and relative gimbal pitch and yaw. Task masks exclude inactive dimensions. Labels are not estimated by multiplying commanded velocity by time.</p></div>
+                <div><h3>Shared physical action meaning</h3><p>The base export provides 50 steps at 0.2 seconds per step. Each policy retains its audited native prediction horizon and preprocessing; the evaluation executes the first ten steps through the same trajectory tracker.</p></div>
+            </div>
+        </section>
+
+        <section id="evaluation" class="section-band" aria-labelledby="evaluation-title">
+            <div class="content-width">
+                <p class="section-label">Closed-loop evaluation</p>
+                <h2 id="evaluation-title">Evaluate the motion and the image separately.</h2>
+                <p class="section-intro">Each semantic is tested on two fixed maps, three subject slots per map and ten initial conditions per slot. Simulation pauses during inference, then executes ten predicted steps before updating observations. This isolates inference latency; it is not a claim of real-time deployment.</p>
+                <dl class="metric-list">
+                    <div><dt>MTC</dt><dd><strong>Motion trend correctness.</strong> Does execution follow the requested primary motion directions?</dd></div>
+                    <div><dt>NTP</dt><dd><strong>Normalized task progress.</strong> How much of the finite action or sustained-following requirement is completed?</dd></div>
+                    <div><dt>G-TVR</dt><dd><strong>Geometric target-in-view ratio.</strong> What fraction of the full task budget keeps the subject reference point in frame?</dd></div>
+                    <div><dt>G-TVR-all</dt><dd><strong>Full-task in-view indicator.</strong> Is the entire task budget completed without an out-of-frame event?</dd></div>
+                    <div><dt>G-FSR</dt><dd><strong>Geometric framing satisfaction ratio.</strong> Does the subject reference point occupy the requested image region?</dd></div>
+                    <div><dt>EDP</dt><dd><strong>Excessive displacement penalty.</strong> How much executed time exhibits sustained extraneous drift or overshoot?</dd></div>
+                </dl>
+                <p class="method-note">The geometric metrics use projection of a subject reference point, not pixel-level occlusion or detector quality. Scores are computed per episode and macro-averaged equally across applicable semantics; safety-stopped runs remain in the evaluation.</p>
+
+                <h3 class="results-heading">Overall benchmark results</h3>
+                <p class="section-intro">Values reproduce the manuscript's nine-policy comparison on the same 2,460 cases. All scores use a 0-100 scale. Higher is better except for EDP; these are separate diagnostics, not a single task-success rate.</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Nine-policy benchmark results">
+                    <table>
+                        <caption>Overall scores across applicable cinematography semantics</caption>
+                        <thead><tr><th scope="col">Policy</th><th scope="col">MTC</th><th scope="col">NTP</th><th scope="col">G-TVR</th><th scope="col">G-TVR-all</th><th scope="col">G-FSR</th><th scope="col">EDP</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">PI0.5</th><td>86.54</td><td>77.23</td><td>95.13</td><td>85.00</td><td>72.31</td><td>24.90</td></tr>
+                            <tr><th scope="row">PI0</th><td><strong>87.07</strong></td><td>77.71</td><td>94.98</td><td>83.29</td><td>71.07</td><td>22.33</td></tr>
+                            <tr><th scope="row">OpenVLA-OFT</th><td>59.43</td><td>58.68</td><td>79.51</td><td>53.66</td><td>48.22</td><td>35.96</td></tr>
+                            <tr><th scope="row">SmolVLA</th><td>86.75</td><td>75.34</td><td>93.79</td><td>81.75</td><td>70.59</td><td>25.11</td></tr>
+                            <tr><th scope="row">ACT</th><td>84.55</td><td>75.35</td><td>93.81</td><td>83.01</td><td>70.29</td><td>27.22</td></tr>
+                            <tr><th scope="row">Diffusion Policy</th><td>86.26</td><td>78.14</td><td><strong>96.12</strong></td><td><strong>89.39</strong></td><td><strong>75.83</strong></td><td><strong>19.54</strong></td></tr>
+                            <tr><th scope="row">Cosmos Policy</th><td>79.43</td><td>63.01</td><td>86.46</td><td>66.14</td><td>52.31</td><td>34.25</td></tr>
+                            <tr><th scope="row">WALL-OSS 0.5</th><td>85.89</td><td><strong>78.29</strong></td><td>93.99</td><td>84.39</td><td>73.32</td><td>19.90</td></tr>
+                            <tr><th scope="row">DreamZero</th><td>80.61</td><td>65.39</td><td>93.96</td><td>82.32</td><td>63.01</td><td>27.64</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="model-examples" class="content-width section-spacing" aria-labelledby="model-examples-title">
+            <p class="section-label model-label">Learned-policy examples</p>
+            <h2 id="model-examples-title">What do the trained policies actually do?</h2>
+            <p class="section-intro">These are complete individual model-test recordings, not expert demonstrations. The two orbit examples share the same fixed case. They illustrate behavior and limitations; neither playing the full budget nor appearing here means that the requested shot was fully achieved.</p>
+            <figure class="video-example follow-example" data-kind="model">
+                <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-pi05-follow.jpg" aria-label="PI0.5 model test: rear follow">
+                    <source src="../../files/videos/uav-cinepilot-pi05-follow.mp4" type="video/mp4">
+                </video>
+                <figcaption><span class="example-kind model-label">PI0.5</span><h3>Following a moving vehicle</h3><p>Follow the moving vehicle from behind and maintain a steady distance.</p><span class="example-context">PLE_DAY418 / Paused-synchronous evaluation</span></figcaption>
+            </figure>
+            <div class="comparison-intro"><h3>One orbit task, two learned policies.</h3><p>Orbit the moving vehicle clockwise for one full circle while tracking it, then hold the final relative view.</p></div>
+            <div class="video-grid">
+                <figure class="video-example" data-kind="model">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-pi05-orbit.jpg" aria-label="PI0.5 model test: moving-vehicle orbit">
+                        <source src="../../files/videos/uav-cinepilot-pi05-orbit.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind model-label">PI0.5</span><span class="example-context">Dam / Same task and initial conditions</span></figcaption>
+                </figure>
+                <figure class="video-example" data-kind="model">
+                    <video controls playsinline preload="none" poster="../../files/images/uav-cinepilot-dp-orbit.jpg" aria-label="Diffusion Policy model test: moving-vehicle orbit">
+                        <source src="../../files/videos/uav-cinepilot-dp-orbit.mp4" type="video/mp4">
+                    </video>
+                    <figcaption><span class="example-kind model-label">Diffusion Policy</span><span class="example-context">Dam / Same task and initial conditions</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section-band conclusions" aria-labelledby="conclusions-title">
+            <div class="content-width prose">
+                <p class="section-label">Key observations</p>
+                <h2 id="conclusions-title">Basic motion is possible. Consistent cinematic intent remains difficult.</h2>
+                <p>Motion direction, task progress and image composition expose different policy strengths. Stronger policies can execute basic elevation and orbit motions while retaining their subjects, but precise framing is harder than broad visibility.</p>
+                <p>Moving subjects and simultaneous filming constraints remain common bottlenecks. The benchmark is designed to make those differences measurable without requiring every valid execution to follow one unique expert trajectory.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="content-width project-footer"><a href="../../pages/publication.html">Flying Intelligence publications</a><p>UAV-CinePilot / November 2026</p></footer>
+</body>
+</html>

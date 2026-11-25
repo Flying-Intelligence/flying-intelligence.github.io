@@ -55,18 +55,22 @@ function renderPublicationPapers(items) {
 
     container.innerHTML = items.map(function (paper) {
         const imgPath = paper.img ? (paper.img.startsWith('http') ? paper.img : '../' + paper.img) : '';
+        const pageUrl = paper.projectPath ? '../' + paper.projectPath : paper.url;
+        const imageStyle = paper.thumbnailFit === 'contain' ? ' style="object-fit: contain; background: #fff;"' : '';
+        const image = imgPath ? `<img src="${imgPath}" alt="${paper.title}" loading="lazy" decoding="async"${imageStyle}>` : '';
+        const media = paper.projectPath ? `<a href="${pageUrl}" aria-label="Open ${paper.title}">${image}</a>` : image;
         const tags = (paper.tags || []).map(function (tag) {
             return `<a href="direction_papers.html?direction=${encodeURIComponent(tag)}">${tag}</a>`;
         }).join('');
 
         return `
-            <article class="publication-entry">
+            <article class="publication-entry${paper.projectPath ? ' publication-entry--local-project' : ''}">
                 <div class="publication-entry__media" data-cursor="VIEW">
-                    ${imgPath ? `<img src="${imgPath}" alt="${paper.title}" loading="lazy" decoding="async">` : ''}
+                    ${media}
                 </div>
                 <div class="publication-entry__content">
                     <div class="publication-entry__meta">${paper.date || ''}${paper.venue ? ` / ${paper.venue}` : ''}</div>
-                    <h3 class="publication-entry__title">${paper.url ? `<a href="${paper.url}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">${paper.title}</a>` : paper.title}</h3>
+                    <h3 class="publication-entry__title">${pageUrl ? `<a href="${pageUrl}" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">${paper.title}</a>` : paper.title}</h3>
                     <p class="publication-entry__authors">${paper.authors}</p>
                 </div>
                 <div class="publication-entry__tags">${tags}</div>

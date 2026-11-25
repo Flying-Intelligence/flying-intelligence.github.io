@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "layout": "individual_recordings",
+  "videos": [
+    {
+      "id": "orbit",
+      "kind": "expert",
+      "video": "files/videos/uav-cinepilot.mp4",
+      "poster": "files/images/uav-cinepilot-orbit.jpg",
+      "duration_s": 32.6
+    },
+    {
+      "id": "follow",
+      "kind": "expert",
+      "video": "files/videos/uav-cinepilot-expert-follow.mp4",
+      "poster": "files/images/uav-cinepilot-follow.jpg",
+      "duration_s": 30.08
+    },
+    {
+      "id": "descend",
+      "kind": "expert",
+      "video": "files/videos/uav-cinepilot-expert-descend.mp4",
+      "poster": "files/images/uav-cinepilot-descend.jpg",
+      "duration_s": 20.92
+    },
+    {
+      "id": "flyover",
+      "kind": "expert",
+      "video": "files/videos/uav-cinepilot-expert-flyover.mp4",
+      "poster": "files/images/uav-cinepilot-flyover.jpg",
+      "duration_s": 29.48
+    },
+    {
+      "id": "side-pullaway",
+      "kind": "expert",
+      "video": "files/videos/uav-cinepilot-expert-side-pullaway.mp4",
+      "poster": "files/images/uav-cinepilot-side-pullaway.jpg",
+      "duration_s": 18.56
+    },
+    {
+      "id": "pi05-follow",
+      "kind": "model",
+      "video": "files/videos/uav-cinepilot-pi05-follow.mp4",
+      "poster": "files/images/uav-cinepilot-pi05-follow.jpg",
+      "duration_s": 24.934
+    },
+    {
+      "id": "pi05-orbit",
+      "kind": "model",
+      "video": "files/videos/uav-cinepilot-pi05-orbit.mp4",
+      "poster": "files/images/uav-cinepilot-pi05-orbit.jpg",
+      "duration_s": 27.0
+    },
+    {
+      "id": "dp-orbit",
+      "kind": "model",
+      "video": "files/videos/uav-cinepilot-dp-orbit.mp4",
+      "poster": "files/images/uav-cinepilot-dp-orbit.jpg",
+      "duration_s": 27.0
+    }
+  ]
+}

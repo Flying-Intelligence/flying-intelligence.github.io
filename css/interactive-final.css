@@ -775,6 +775,28 @@ body.person-page > .container > .section-title:first-of-type h2,
   color: var(--color-accent-ink) !important;
 }
 
+.publication-entry--local-project .publication-entry__media {
+  align-self: center;
+  aspect-ratio: 2400 / 650;
+}
+
+.publication-entry--local-project .publication-entry__media a {
+  display: block;
+  height: 100%;
+}
+
+@media (min-width: 992px) {
+  .publication-entry--local-project {
+    grid-template-columns: 260px minmax(0, 1fr) auto !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .publication-entry--local-project {
+    grid-template-columns: 320px minmax(0, 1fr) auto !important;
+  }
+}
+
 /* Group */
 .group-page .person-card {
   background: transparent !important;

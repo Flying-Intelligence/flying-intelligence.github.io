@@ -327,7 +327,7 @@
     function detailLinks(paper) {
         const candidates = [
             ['Open publication', paper.paperUrl || paper.url],
-            ['Open project', paper.projectUrl],
+            ['Open project', paper.projectUrl || paper.projectPath],
             ['Open GitHub', paper.githubUrl],
             ['Open video', paper.videoUrl]
         ];

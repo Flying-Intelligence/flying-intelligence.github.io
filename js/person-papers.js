@@ -43,17 +43,19 @@ function renderPersonPapers(targetId, container) {
     let html = '';
     filteredPapers.forEach(paper => {
         const imgPath = paper.img ? (paper.img.startsWith('http') ? paper.img : '../' + paper.img) : '';
+        const pageUrl = paper.projectPath ? '../' + paper.projectPath : paper.url;
+        const imageFit = paper.thumbnailFit === 'contain' ? 'contain' : 'cover';
         const processedAuthors = paper.authors.replace(/href="group.html/g, 'href="../pages/group.html');
 
         html += `
             <div class="col-md-6 mb-4">
                 <div class="card h-100 shadow-sm paper-card" style="transition: transform 0.3s; border: none; border-radius: 12px; overflow: hidden;">
                     ${imgPath ? `<div style="height: 160px; overflow: hidden; background: #f8f9fa;">
-                        <img src="${imgPath}" class="card-img-top" style="width: 100%; height: 100%; object-fit: cover;" alt="${paper.title}">
+                        <img src="${imgPath}" class="card-img-top" style="width: 100%; height: 100%; object-fit: ${imageFit};" alt="${paper.title}">
                     </div>` : ''}
                     <div class="card-body d-flex flex-column" style="padding: 1.25rem;">
                         <h6 class="card-title" style="font-weight: 700; line-height: 1.4; margin-bottom: 0.75rem;">
-                            ${paper.url ? `<a href="${paper.url}" target="_blank" style="color: #2563eb; text-decoration: none;">${paper.title}</a>` : `<span style="color: #1f2937;">${paper.title}</span>`}
+                            ${pageUrl ? `<a href="${pageUrl}" target="_blank" style="color: #2563eb; text-decoration: none;">${paper.title}</a>` : `<span style="color: #1f2937;">${paper.title}</span>`}
                         </h6>
                         <div class="mb-2">
                             ${paper.venue ? `<span class="badge badge-light" style="color: #666; font-weight: 500;">${paper.venue}</span>` : ''}
