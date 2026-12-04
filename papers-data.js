@@ -25,7 +25,7 @@ const papers = [
     {
         title: "UAV-Track VLA: Embodied Aerial Tracking via Vision-Language-Action Models",
         url: "https://flying-intelligence-team.github.io/UAV-Track-VLA-Web/",
-        venue: "AAAI 2026",
+        venue: "AAAI 2027",
         img: "files/images/UAV-Track-VLA.png",
         date: "Apr. 2026",
         authors: '<a href="group.html#qiyao-zhang">Qiyao Zhang</a>, Shuhua Zheng, <a href="group.html#jianli-sun">Jianli Sun</a>, <a href="group.html#chengxiang-li">Chengxiang Li</a>, <a href="group.html#xianke-wu">Xianke Wu</a>, <a href="group.html#zihan-song">Zihan Song</a>, Zhiyong Cui, Yisheng Lv, <a href="group.html#yonglin-tian">Yonglin Tian*</a>',
